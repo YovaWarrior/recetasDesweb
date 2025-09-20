@@ -1,5 +1,6 @@
 export const colors = {
-  bg: '#0f172a',
+  // Fondo menta claro inspirado en la referencia del usuario
+  bg: '#BFE8E6',
   card: '#111827',
   primary: '#22c55e',
   primaryDark: '#16a34a',

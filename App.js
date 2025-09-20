@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StyleSheet } from 'react-native';
 import CategoriesScreen from './screens/CategoriesScreen';
 import MealsScreen from './screens/MealsScreen';
+import Header from './components/Header';
 import { colors } from './theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -27,9 +28,13 @@ export default function App() {
       <StatusBar style="light" />
       <Stack.Navigator
         screenOptions={{
-          headerStyle: { backgroundColor: colors.card },
-          headerTintColor: colors.text,
-          headerTitleStyle: { fontWeight: '700' },
+          header: ({ options, route, navigation, back }) => (
+            <Header
+              title={options.title ?? route.name}
+              canGoBack={!!back}
+              onBack={navigation.goBack}
+            />
+          ),
           contentStyle: { backgroundColor: colors.bg },
         }}
       >

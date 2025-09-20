@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
+import ScreenContainer from '../components/ScreenContainer';
 import { API, fetchJSON } from '../services/api';
 import CategoryCard from '../components/CategoryCard';
 import { colors } from '../theme/colors';
@@ -72,17 +73,23 @@ export default function CategoriesScreen({ navigation }) {
   }
 
   return (
-    <View style={styles.container}>
+    <ScreenContainer>
       <FlatList
         data={data}
         keyExtractor={(item) => item.idCategory}
         renderItem={renderItem}
         numColumns={2}
         columnWrapperStyle={{ justifyContent: 'space-between' }}
-        contentContainerStyle={{ padding: 16 }}
+        ListHeaderComponent={() => (
+          <View style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 }}>
+            <Text style={styles.sectionTitle}>Explora por categoría</Text>
+            <Text style={styles.sectionSubtitle}>Elige una categoría para ver sus recetas</Text>
+          </View>
+        )}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.tint} />} 
       />
-    </View>
+    </ScreenContainer>
   );
 }
 
@@ -104,5 +111,16 @@ const styles = StyleSheet.create({
   },
   hint: {
     color: colors.subtext,
+  },
+  sectionTitle: {
+    color: '#0f172a',
+    fontSize: 20,
+    fontWeight: '800',
+    letterSpacing: 0.3,
+    marginBottom: 2,
+  },
+  sectionSubtitle: {
+    color: '#1f2937',
+    fontSize: 13,
   },
 });
